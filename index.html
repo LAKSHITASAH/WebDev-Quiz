@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WebDev Quiz</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🧠 WebDev Quiz</div>
+    <div class="progress">
+      <div id="progressBar"></div>
+    </div>
+    <div class="score" id="liveScore">Score: 0</div>
+  </header>
+
+  <!-- Stream picker -->
+  <section id="home" class="card">
+    <h1>Choose a Stream</h1>
+    <p>Each stream has 5 questions. Good luck!</p>
+    <div class="grid">
+      <button class="tile html" onclick="startQuiz('html')">
+        <span>HTML</span><small>5 questions</small>
+      </button>
+
+      <button class="tile css" onclick="startQuiz('css')">
+        <span>CSS</span><small>5 questions</small>
+      </button>
+      <button class="tile js" onclick="startQuiz('js')">
+        <span>JavaScript</span><small>5 questions</small>
+      </button>
+    </div>
+  </section>
+
+  <!-- Quiz screen -->
+  <section id="quiz" class="card hidden">
+    <div class="quiz-head">
+      <div class="chips">
+        <span id="streamChip" class="chip">Stream</span>
+        <span id="qCount" class="chip">Q 1 / 5</span>
+      </div>
+      <button class="link" onclick="goHome()">← Change stream</button>
+    </div>
+
+    <h2 id="questionText">Question text</h2>
+    <ul id="options" class="options"></ul>
+
+    <div class="actions">
+      <button id="prevBtn" class="btn ghost" onclick="prevQuestion()">Previous</button>
+      <button id="nextBtn" class="btn" onclick="nextQuestion()">Next</button>
+      <button id="finishBtn" class="btn primary hidden" onclick="finishQuiz()">Finish</button>
+    </div>
+  </section>
+
+  <!-- Result screen -->
+  <section id="result" class="card hidden">
+    <div class="trophy" id="trophy">🏆</div>
+    <h1 id="resultTitle">You did it!</h1>
+    <p id="resultText">Score details here…</p>
+
+    <div id="review" class="review"></div>
+
+    <div class="actions">
+      <button class="btn" onclick="restartSame()">Retry Same Stream</button>
+      <button class="btn ghost" onclick="goHome()">Back to Streams</button>
+    </div>
+
+    <!-- confetti (pure CSS) -->
+    <div class="confetti" aria-hidden="true"></div>
+  </section>
+
+  <footer class="foot">
+    Tip: You can edit all questions easily in <strong>app.js</strong> → <code>QUESTION_BANK</code>.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
